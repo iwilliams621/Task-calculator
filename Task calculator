@@ -1,0 +1,26 @@
+# task time conversions 
+def show_task_time_conversion(task, task_time_conversion):
+    hours = int(task_time_conversion / 60) 
+    remaining_minutes = int(task_time_conversion - (hours * 60))
+    if hours > 1:
+        print(task, "-", task_time_conversion, "minutes:", hours, "hours and", remaining_minutes, "minutes")
+    else:
+        print(task, "-", task_time_conversion, "minutes:", hours, "hour and", remaining_minutes, "minute")
+
+task = []
+task_minutes = []
+
+max_task = 10
+
+for i in range(max_task):
+    name = input("Enter your task " + str(i + 1) + " (or press Enter to stop): ")
+    if name == "":
+        break
+
+    minutes = int(input("enter minutes to complete task: "))
+    task.append(name)
+    task_minutes.append(minutes)
+
+# show all tasks with converted time
+for i in range(len(task)):
+    show_task_time_conversion(task[i], task_minutes[i])
